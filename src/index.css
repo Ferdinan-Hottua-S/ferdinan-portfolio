@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-height: 4.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-navy antialiased;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(2, 132, 199, 0.18);
+    color: #0f172a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Respect users who prefer reduced motion at the CSS layer as well. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reusable components                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-cobalt-700;
+  }
+
+  .card-silver {
+    @apply rounded-2xl border border-silver-300 bg-white shadow-card transition-[border-color,box-shadow,transform] duration-300;
+  }
+
+  .card-silver-hover {
+    @apply hover:border-cobalt-700/60 hover:shadow-lift;
+  }
+
+  .glass-header {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+  }
+
+  .mesh-bright {
+    background-color: #faf8f5;
+    background-image:
+      radial-gradient(48% 42% at 8% 4%, rgba(56, 189, 248, 0.11) 0%, rgba(56, 189, 248, 0) 70%),
+      radial-gradient(40% 44% at 92% 12%, rgba(14, 165, 233, 0.08) 0%, rgba(14, 165, 233, 0) 72%),
+      radial-gradient(50% 40% at 50% 100%, rgba(14, 165, 233, 0.05) 0%, rgba(14, 165, 233, 0) 75%),
+      linear-gradient(180deg, #ffffff 0%, #faf8f5 48%, #ffffff 100%);
+  }
+
+  .mesh-panel {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(60% 80% at 0% 0%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 65%),
+      radial-gradient(45% 65% at 100% 100%, rgba(14, 165, 233, 0.06) 0%, rgba(14, 165, 233, 0) 70%);
+  }
+
+  .silver-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-silver-300 to-transparent;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.12em] text-navy-500;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-silver-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] transition placeholder:text-navy-400 hover:border-silver-400 focus:border-cobalt-600 focus:outline-none focus:ring-4 focus:ring-cobalt-600/15;
+  }
+
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  .scroll-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+
+  /* ------------- Certificate artwork (container-query scaled) ------------- */
+
+  .cert-art {
+    container-type: inline-size;
+  }
+
+  .cert-art__body {
+    padding: max(14px, 4.8cqw) max(16px, 6.2cqw) max(13px, 4.4cqw);
+  }
+
+  .cert-art__label {
+    font-size: max(7px, 1.15cqw);
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+  }
+
+  .cert-art__issuer {
+    font-size: max(8px, 1.7cqw);
+    line-height: 1.25;
+  }
+
+  .cert-art__name {
+    font-size: max(22px, 7cqw);
+    line-height: 0.98;
+  }
+
+  .cert-art__action {
+    font-size: max(7px, 1.25cqw);
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+  }
+
+  .cert-art__title {
+    font-size: max(14px, 3.05cqw);
+    line-height: 1.2;
+  }
+
+  .cert-art__meta {
+    font-size: max(7.5px, 1.35cqw);
+    line-height: 1.35;
+  }
+
+  .cert-art__tiny {
+    font-size: max(6.5px, 1.02cqw);
+    letter-spacing: 0.16em;
+    line-height: 1.45;
+  }
+
+  .cert-art__signature {
+    font-size: max(12px, 2.7cqw);
+    line-height: 1;
+  }
+
+  .cert-art__crest {
+    width: max(26px, 5.8cqw);
+    height: max(26px, 5.8cqw);
+  }
+
+  .cert-art__icon {
+    width: max(13px, 2.9cqw);
+    height: max(13px, 2.9cqw);
+  }
+
+  .cert-art__seal {
+    width: max(44px, 11cqw);
+    height: max(44px, 11cqw);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Utilities                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Print / PDF export                                                        */
+/* -------------------------------------------------------------------------- */
+
+#print-cv {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 14mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #app-shell {
+    display: none !important;
+  }
+
+  #print-cv {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  #print-cv a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  #print-cv section {
+    box-shadow: none !important;
+  }
+}
